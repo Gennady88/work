@@ -1,0 +1,28 @@
+{
+    "name": "work.api",
+    "private": true,
+    "version": "1.0.0",
+    "type": "module",
+    "scripts": {
+        "build": "node make.js build",
+        "build:dev": "cross-env BUILD_ENV=dev npm run build",
+        "build:prod": "cross-env BUILD_ENV=prod npm run build",
+        "start": "node make.js watch",
+        "start:dev": "cross-env BUILD_ENV=dev npm start",
+        "start:prod": "cross-env BUILD_ENV=prod npm start",
+        "lint": "node make.js lint",
+        "prepare": "husky"
+    },
+    "devDependencies": {
+        "@eslint/js": "^9.6.0",
+        "@types/node": "^22.13.0",
+        "@wshcmx/cli": "^2.0.3",
+        "@wshcmx/lib": "1.3.0",
+        "@wshcmx/types": "^11.1.1",
+        "cross-env": "^7.0.3",
+        "eslint": "^8.57.1",
+        "husky": "^9.1.7",
+        "typescript": "^5.7.3",
+        "typescript-eslint": "^8.26.1"
+    }
+}

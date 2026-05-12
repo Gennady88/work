@@ -1,0 +1,251 @@
+{
+  "openapi": "3.0.2",
+  "info": {
+    "version": "%SMART_HR_API_VERSION%",
+    "title": "API",
+    "contact": {
+      "url": ""
+    },
+    "description": "Swagger API"
+  },
+  "externalDocs": {
+    "description": "Wiki",
+    "url": ""
+  },
+  "servers": [
+    {
+      "url": "/api"
+    }
+  ],
+  "tags": [],
+  "security": [
+    {
+      "DefaultCookieAuth": []
+    },
+    {
+      "BasicAppAuth": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "DefaultCookieAuth": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "SessionID"
+      },
+      "BasicAppAuth": {
+        "type": "http",
+        "scheme": "basic"
+      }
+    },
+    "responses": {
+      "Ok": {
+        "description": "Код ответа об успешном статусе \"The HTTP 200 OK\" указывает, что запрос выполнен успешно. Ответ 200 может кешироваться по умолчанию.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/OkResponse"
+            }
+          }
+        }
+      },
+      "BadRequest": {
+        "description": "Код состояния ответа \"HTTP 400 Bad Request\" указывает, что сервер не смог понять запрос из-за недействительного синтаксиса. Клиент не должен повторять этот запрос без изменений.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/BadRequestResponse"
+            }
+          }
+        }
+      },
+      "Unauthorized": {
+        "description": "Код ответа на статус ошибки HTTP 401 Unauthorized клиента указывает, что запрос не был применён, поскольку ему не хватает действительных учётных данных для целевого ресурса.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/UnauthorizedResponse"
+            }
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "Код ответа на статус ошибки \"HTTP 403 Forbidden\" указывает, что сервер понял запрос, но отказывается его авторизовать.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ForbiddenResponse"
+            }
+          }
+        }
+      },
+      "UnsupportedMediaType": {
+        "description": "Код ответа на ошибку клиента HTTP 415 Unsupported Media Type указывает, что сервер отказывается принять запрос, потому что формат содержимого не поддерживается сервером.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/UnsupportedMediaTypeResponse"
+            }
+          }
+        }
+      },
+      "UnprocessableEntity": {
+        "description": "Код состояния ответа HTTP 422 Unprocessable Entity указывает, что сервер понимает тип содержимого в теле запроса и синтаксис запроса является правильным, но серверу не удалось обработать инструкции содержимого.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/UnprocessableEntityResponse"
+            }
+          }
+        }
+      },
+      "ServerError": {
+        "description": "Код ответа сервера 500 Internal Server Error указывает на то, что сервер столкнулся с неожиданной ошибкой, которая помешала ему выполнить запрос.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ServerErrorResponse"
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "OkResponse": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "object"
+          },
+          "code": {
+            "type": "number",
+            "example": 200
+          },
+          "error": {
+            "type": "boolean",
+            "example": false
+          },
+          "status": {
+            "type": "string",
+            "example": "success"
+          }
+        }
+      },
+      "BadRequestResponse": {
+        "type": "object",
+        "properties": {
+          "error_text": {
+            "type": "string",
+            "example": "Сообщение об ошибке"
+          },
+          "code": {
+            "type": "number",
+            "example": 400
+          },
+          "error": {
+            "type": "boolean",
+            "example": true
+          },
+          "status": {
+            "type": "string",
+            "example": "failure"
+          }
+        }
+      },
+      "ForbiddenResponse": {
+        "type": "object",
+        "properties": {
+          "error_text": {
+            "type": "string",
+            "example": "Сообщение об ошибке"
+          },
+          "code": {
+            "type": "number",
+            "example": 403
+          },
+          "error": {
+            "type": "boolean",
+            "example": true
+          },
+          "status": {
+            "type": "string",
+            "example": "failure"
+          }
+        }
+      },
+      "UnauthorizedResponse": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Сообщение об ошибке"
+          }
+        }
+      },
+      "UnsupportedMediaTypeResponse": {
+        "type": "object",
+        "properties": {
+          "error_text": {
+            "type": "string",
+            "example": "Сообщение об ошибке"
+          },
+          "code": {
+            "type": "number",
+            "example": 415
+          },
+          "error": {
+            "type": "boolean",
+            "example": true
+          },
+          "status": {
+            "type": "string",
+            "example": "failure"
+          }
+        }
+      },
+      "UnprocessableEntityResponse": {
+        "type": "object",
+        "properties": {
+          "error_text": {
+            "type": "string",
+            "example": "Сообщение об ошибке"
+          },
+          "code": {
+            "type": "number",
+            "example": 422
+          },
+          "error": {
+            "type": "boolean",
+            "example": true
+          },
+          "status": {
+            "type": "string",
+            "example": "failure"
+          }
+        }
+      },
+      "ServerErrorResponse": {
+        "type": "object",
+        "properties": {
+          "error_text": {
+            "type": "string",
+            "example": "Сообщение об ошибке"
+          },
+          "code": {
+            "type": "number",
+            "example": 500
+          },
+          "error": {
+            "type": "boolean",
+            "example": true
+          },
+          "status": {
+            "type": "string",
+            "example": "failure"
+          }
+        }
+      }
+    }
+  },
+  "paths": {}
+}

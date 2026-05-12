@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<SPXML-INLINE-FORM>
+<OnInit PROPERTY="1" EXPR="
+    try {
+        RegisterCodeLibrary('./SHRF/index.bs');
+        smartHR.init();
+        alert('🚨 Глобальное пространство имен SmartHR зарегистрировано успешно');
+    } catch (err) {
+        alert('🪦 Произошла ошибка при инициализации глобального пространства имен:\n' +err);
+    }
+"/>
+</SPXML-INLINE-FORM>

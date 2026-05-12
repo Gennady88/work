@@ -1,0 +1,65 @@
+name: api.docker
+
+services:
+  wt:
+    image: ${WT_IMAGE}
+    user: root
+    command: ["sh", "-c", "chmod +x /tmp/wt/start.sh && /tmp/wt/start.sh"]
+    env_file: .env
+    tty: true
+    environment:
+      - MSSQL_USERNAME=${MSSQL_USERNAME}
+      - MSSQL_SA_PASSWORD=${MSSQL_SA_PASSWORD}
+    volumes:
+      - ./wt:/tmp/wt
+      - ../build/Release:/WebsoftServer/wt/web/smartHR/server
+      - ../build/Release/agents:/WebsoftServer/wtv/agents/smartHR/
+      - ../src/source/api_ext.xml:/WebsoftServer/source/api_ext.xml
+      - wt-data:/WebsoftServer/wt_data
+      - wt-webtutor:/WebsoftServer/wt/web/webtutor
+      - wt-web:/WebsoftServer/wt/web
+      - wt-wtv:/WebsoftServer/wtv
+      - wt-source:/WebsoftServer/wt/source
+      - wt-logs:/WebsoftServer/Logs
+      - wt-idxs:/WebsoftServer/ft-idx
+      - wt-apps:/WebsoftServer/applications
+    depends_on:
+      db:
+        condition: service_healthy
+        restart: true
+    ports:
+      - ${WT_HOST_PORT}:${WT_DOCKER_PORT}
+
+  db:
+    user: root
+    image: ${MSSQL_IMAGE}
+    env_file: .env
+    command: ["sh", "-c", "chmod +x /tmp/config/entrypoint.sh && /tmp/config/entrypoint.sh"]
+    tty: true
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=${MSSQL_SA_PASSWORD}
+      - MSSQL_COLLATION=Cyrillic_General_CI_AS
+    volumes:
+      - ./mssql:/tmp/config
+      - mssql:/var/opt/mssql
+    healthcheck:
+      test: /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P "$$MSSQL_SA_PASSWORD" -Q "SELECT 1" || exit 1
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+    ports:
+      - ${MSSQL_HOST_PORT}:${MSSQL_DOCKER_PORT}
+
+volumes:
+  wt-data:
+  wt-source:
+  wt-webtutor:
+  wt-web:
+  wt-wtv:
+  wt-logs:
+  wt-idxs:
+  wt-apps:
+  mssql:
+  esdata:

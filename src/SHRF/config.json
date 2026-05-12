@@ -1,0 +1,71 @@
+{
+    "env": "prod",
+    "log": {
+        "global": "smartHR",
+        "level": 4,
+        "auth": false,
+        "types": [
+            "ERROR",
+            "WARNING",
+            "UNKNOWN",
+            "INFO"
+        ]
+    },
+    "logs_types": {
+        "main": "main"
+    },
+    "directories": {
+        "api": "x-local://wt/web/smartHR/server/api/",
+        "libraries": "x-local://wt/web/smartHR/server/libraries/",
+        "services": "x-local://wt/web/smartHR/server/services/",
+        "modules": "x-local://wt/web/smartHR/server/modules/",
+        "static": "x-local://wt/web/smartHR/server/static/",
+        "units": "x-local://wt/web/smartHR/server/units/"
+    },
+    "exts": {
+        "handlers": [
+            ".js",
+            ".ts"
+        ]
+    },
+    "baseUrl": "api",
+    "urls": {
+        "controllers": "x-local://wt/web/smartHR/server/api/controllers"
+    },
+    "network": {
+        "hosts": {
+            "localhost": true
+        },
+        "origins": {
+            "dev": {
+                "lan": "http://localhost:3000"
+            },
+            "prod": {
+                "lan": "http://localhost:3000"
+            }
+        },
+        "methods": [
+            "GET",
+            "DELETE",
+            "POST",
+            "PUT",
+            "OPTIONS",
+            "PATCH"
+        ],
+        "content_types": [
+            "application/json",
+            "text/html",
+            "application/x-www-form-urlencoded",
+            "multipart/form-data"
+        ],
+        "headers": [
+            "Origin",
+            "Accept",
+            "Content-Type",
+            "Access-Control-Request-Method",
+            "Access=Control-Request-Headers",
+            "X-App-Id",
+            "Authorization"
+        ]
+    }
+}

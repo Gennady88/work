@@ -1,0 +1,29 @@
+{
+    "compilerOptions": {
+        "target": "ESNext",
+        "module": "ESNext",
+        "moduleResolution": "node",
+        "esModuleInterop": true,
+        "forceConsistentCasingInFileNames": true,
+        "strict": false,
+        "skipLibCheck": true,
+        "resolveJsonModule": true,
+        "baseUrl": ".",
+        "outDir": "dist",
+        "allowJs": true,
+        "checkJs": true,
+        "noEmit": true
+    },
+    "include": [
+        "ci/**/*"
+    ],
+    "files": [
+        "eslint.config.mjs",
+        "make.js"
+    ],
+    "exclude": [
+        "src/**/*",
+        "node_modules",
+        "build"
+    ]
+}

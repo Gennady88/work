@@ -1,0 +1,8 @@
+#!/usr/bin/env sh
+set -e
+
+# Блокируем коммит, если в staged .sql обнаружен VARCHAR(MAX)
+scripts/check-sql-varchar-max.sh
+
+# Блокируем коммит, если в staged .ts/.js найдены @ts-nocheck или eslint-disable
+scripts/check-ts-eslint-forbidden.sh

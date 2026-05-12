@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<api_ext>
+    <apis>
+        <api>
+            <name>SmartHR Namespace</name>
+            <libs>
+                <lib>
+                    <path>x-local://wt/web/smartHR/server/wshcmx/lib/index.xml</path>
+                </lib>
+                <lib>
+                    <path>x-local://wt/web/smartHR/server/init.xml</path>
+                </lib>
+            </libs>
+        </api>
+    </apis>
+</api_ext>

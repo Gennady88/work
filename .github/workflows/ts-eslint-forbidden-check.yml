@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
+name: "PR: Запрет @ts-nocheck и eslint-disable"
+
+on:
+  pull_request:
+    types: ["opened", "synchronize", "reopened", "ready_for_review"]
+
+jobs:
+  check-ts-eslint-forbidden:
+    name: "Проверка TS/JS на запрещённые директивы"
+    runs-on: "ubuntu-latest"
+    if: github.event.pull_request.draft == false
+    steps:
+      - name: "Получение репозитория"
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: "Найти изменённые TS/JS файлы"
+        id: changed
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE_SHA="${{ github.event.pull_request.base.sha }}"
+          HEAD_SHA="${{ github.sha }}"
+          # Ищем изменённые .ts/.js (без учёта регистра)
+          mapfile -t FILES < <(git diff --name-only --diff-filter=ACMRT "$BASE_SHA" "$HEAD_SHA" | grep -iE '\.(ts|js)$' || true)
+
+          if [ ${#FILES[@]} -eq 0 ]; then
+            echo "Изменённых TS/JS файлов не обнаружено."
+            echo "files=" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          printf '%s\n' "Изменённые TS/JS файлы:" "${FILES[@]}"
+          {
+            printf 'files<<EOF\n'
+            printf '%s\n' "${FILES[@]}"
+            printf 'EOF\n'
+          } >> "$GITHUB_OUTPUT"
+
+      - name: "Запуск скрипта проверки директив"
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BEFORE_SHA: ${{ github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          bash scripts/ci-check-ts-eslint-forbidden.sh

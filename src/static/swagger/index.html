@@ -1,0 +1,36 @@
+<%
+	// <script>
+	Server.Execute(AppDirectoryPath() + "/wt/web/include/user_init.html");
+	if (curUser.access.access_role.Value != "admin") {
+		Response.Write("Недостаточно прав для просмотра swagger");
+	} else {
+%>
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, minimum-scale=1, initial-scale=1, user-scalable=yes">
+	<title>API swagger</title>
+	<base href="/"/>
+</head>
+<body>
+	<rapi-doc
+		style="position: absolute"
+		spec-url="/smartHR/server/static/swagger/swagger.json"
+		layout="column"
+		theme="dark"
+		sort-tags="true"
+		sort-endpoints-by="path"
+		show-header="false"
+		persist-auth="true"
+		show-method-in-nav-bar="as-colored-text"
+		use-path-in-nav-bar="true"
+		render-style="focused"
+	></rapi-doc>
+	<div>Loading swagger json</div>
+	<script type="text/javascript" src="/scripts/openapi/spec/rapidoc-min.js"></script>
+</body>
+</html>
+<%
+	}
+%>

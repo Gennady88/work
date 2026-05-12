@@ -1,0 +1,50 @@
+{
+    "compilerOptions": {
+        "target": "es5",
+        "module": "Preserve",
+        "resolveJsonModule": true,
+        "esModuleInterop": true,
+        "strict": false,
+        "noImplicitAny": true,
+        "noEmitOnError": true,
+        "allowJs": true,
+        "isolatedModules": true,
+        "moduleResolution": "node",
+        "outDir": "../build/Release",
+        "baseUrl": ".",
+        "emitBOM": true,
+        "noLib": true,
+        "typeRoots": [
+            "../node_modules/@wshcmx/types/lib",
+            "../node_modules/@wshcmx/types/lib/xml",
+            "../node_modules/@wshcmx/lib",
+            "./typings/smartHR",
+            "./typings/shared"
+        ],
+        "paths": {
+            "@SHRF": ["./SHRF/index"],
+            "@config": ["./SHRF/config.json"],
+            "@api/*": ["./api/*"],
+            "@libraries/*": ["./libraries/*"],
+            "@libs/*": ["./libraries/*"],
+            "@modules/*": ["./modules/*"],
+            "@typings/*": ["./typings/*"],
+            "@units/*": ["./units/*"]
+        }
+    },
+    "exclude": [
+        "static/**/*",
+        "source/**/*"
+    ],
+    "include": [
+        "auth/**/*",
+        "agents/**/*",
+        "api/**/*",
+        "SHRF/**/*",
+        "libraries/**/*",
+        "modules/**/*",
+        "units/**/*",
+        "typings/**/*",
+        "Server"
+    ]
+}
